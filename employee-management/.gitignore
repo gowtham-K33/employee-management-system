@@ -14,10 +14,22 @@ target/
 .sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
-*.iws
+# IntelliJ
+.idea/
 *.iml
+*.iws
 *.ipr
+
+# Maven
+.target/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
 
 ### NetBeans ###
 /nbproject/private/
