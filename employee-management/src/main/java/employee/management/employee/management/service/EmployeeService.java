@@ -22,4 +22,26 @@ public class EmployeeService {
     public List<Employee> getAllEmployees() {
         return employeeRepository.findAll();
     }
+    public Employee updateEmployee(Long id, Employee employee) {
+
+        Employee existingEmployee = employeeRepository.findById(id).orElse(null);
+
+        if (existingEmployee != null) {
+            existingEmployee.setFirstName(employee.getFirstName());
+            existingEmployee.setLastName(employee.getLastName());
+            existingEmployee.setEmail(employee.getEmail());
+            existingEmployee.setPhone(employee.getPhone());
+            existingEmployee.setDepartment(employee.getDepartment());
+            existingEmployee.setDesignation(employee.getDesignation());
+            existingEmployee.setSalary(employee.getSalary());
+
+            return employeeRepository.save(existingEmployee);
+        }
+
+
+        return null;
+    }
+    public void deleteEmployee(Long id) {
+        employeeRepository.deleteById(id);
+    }
 }
